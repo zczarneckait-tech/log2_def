@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logika II — Twierdzenia i Definicje</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f3;color:#1a1a18;padding:2rem 1rem;min-height:100vh}
+h1{font-size:20px;font-weight:500;margin-bottom:.25rem;color:#1a1a18}
+.subtitle{font-size:14px;color:#888780;margin-bottom:1.5rem}
+.wrap{max-width:900px;margin:0 auto}
+.section{margin-bottom:2rem;background:#fff;border-radius:12px;border:.5px solid rgba(0,0,0,0.1);padding:1rem 1.25rem}
+.section-title{font-size:12px;font-weight:500;color:#888780;letter-spacing:.05em;text-transform:uppercase;margin-bottom:.75rem;padding-bottom:.5rem;border-bottom:.5px solid rgba(0,0,0,0.08)}
+.row{display:grid;grid-template-columns:80px 200px 1fr;gap:10px;align-items:baseline;padding:7px 0;border-bottom:.5px solid rgba(0,0,0,0.06)}
+.row:last-child{border-bottom:none}
+.tag{font-size:11px;font-weight:500;padding:2px 7px;border-radius:20px;text-align:center;white-space:nowrap;display:inline-block}
+.tag-def{background:#e6f1fb;color:#185fa5}
+.tag-tw{background:#eaf3de;color:#3b6d11}
+.tag-wn{background:#faeeda;color:#854f0b}
+.tag-lem{background:#fcebeb;color:#a32d2d}
+.name{font-size:13px;font-weight:500;color:#1a1a18;line-height:1.4}
+.content{font-size:13px;color:#1a1a18;line-height:1.5}
+.content em{font-style:normal;color:#888780;font-size:12px}
+.filter-bar{display:flex;gap:6px;margin-bottom:1.5rem;flex-wrap:wrap}
+.filter-btn{font-size:12px;padding:5px 14px;border-radius:20px;border:.5px solid rgba(0,0,0,0.2);background:#fff;cursor:pointer;color:#5f5e5a;font-family:inherit}
+.filter-btn:hover{background:#f1efe8}
+.filter-btn.active{background:#f1efe8;color:#1a1a18;font-weight:500;border-color:rgba(0,0,0,0.3)}
+.row.hidden{display:none}
+
+@media(prefers-color-scheme:dark){
+  body{background:#1c1c1a;color:#e8e6df}
+  .section{background:#2c2c2a;border-color:rgba(255,255,255,0.08)}
+  .section-title{color:#888780;border-color:rgba(255,255,255,0.06)}
+  .row{border-color:rgba(255,255,255,0.05)}
+  .tag-def{background:#0c447c;color:#b5d4f4}
+  .tag-tw{background:#27500a;color:#c0dd97}
+  .tag-wn{background:#633806;color:#fac775}
+  .tag-lem{background:#791f1f;color:#f7c1c1}
+  .name{color:#e8e6df}
+  .content{color:#e8e6df}
+  .content em{color:#888780}
+  .filter-btn{background:#2c2c2a;color:#b4b2a9;border-color:rgba(255,255,255,0.15)}
+  .filter-btn:hover{background:#3c3c3a}
+  .filter-btn.active{background:#3c3c3a;color:#e8e6df;border-color:rgba(255,255,255,0.25)}
+  h1{color:#e8e6df}
+  .subtitle{color:#888780}
+}
+
+@media(max-width:600px){
+  .row{grid-template-columns:70px 1fr;grid-template-rows:auto auto}
+  .name{grid-column:2;grid-row:1}
+  .content{grid-column:1/-1;grid-row:2;font-size:13px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Logika II — Twierdzenia i Definicje</h1>
+<p class="subtitle">KRP · metalogika · semantyka teoriomodelowa · egzamin 2026</p>
+
+<div class="filter-bar">
+  <button class="filter-btn active" onclick="filter('all',this)">Wszystko</button>
+  <button class="filter-btn" onclick="filter('def',this)">Definicje</button>
+  <button class="filter-btn" onclick="filter('tw',this)">Twierdzenia</button>
+  <button class="filter-btn" onclick="filter('wn',this)">Wnioski</button>
+  <button class="filter-btn" onclick="filter('lem',this)">Lematy</button>
+</div>
+
+<div class="section">
+  <div class="section-title">Wykład 1 — Metalogika (Cn, CnL, derywacje, teorie)</div>
+  <div class="row" data-type="def"><span class="tag tag-def">Def. 1.1</span><span class="name">Derywacja</span><span class="content">Skończony ciąg formuł, gdzie każdy wyraz należy do X lub pochodzi z wcześniejszych wyrazów przez reguły (RP, O∀, D∀, O∃, D∃, RO).</span></div>
+  <div class="row" data-type="def"><span class="tag tag-def">Def. 1.2</span><span class="name">Operacja konsekwencji Cn</span><span class="content">A ∈ Cn(X) wtw istnieje przynajmniej jedna derywacja A w oparciu o X. <em>(syntaktyczna)</em></span></div>
+  <div class="row" data-type="def"><span class="tag tag-def">Def. 1.3</span><span class="name">Konsekwencja logiczna CnL</span><span class="content">A ∈ CnL(X) wtw A ∈ Cn(X ∪ Arp). <em>(Arp = aksjomaty KRP)</em></span></div>
+  <div class="row" data-type="def"><span class="tag tag-def">Def. 1.5</span><span class="name">Sprzeczność (syntaktyczna)</span><span class="content">X jest sprzeczny wtw ∃A: A ∈ CnL(X) i ¬A ∈ CnL(X).</span></div>
+  <div class="row" data-type="def"><span class="tag tag-def">Def. 1.6</span><span class="name">Zupełność zbioru</span><span class="content">X jest zupełny z uwagi na J wtw dla każdego zdania A: A ∈ CnL(X) lub ¬A ∈ CnL(X).</span></div>
+  <div class="row" data-type="def"><span class="tag tag-def">Def. 1.7</span><span class="name">Teoria pierwszego rzędu</span><span class="content">X jest teorią wtw CnL(X) ⊆ X.</span></div>
+  <div class="row" data-type="tw"><span class="tag tag-tw">Tw. 1.1</span><span class="name">Własności Cn</span><span class="content">X ⊆ Cn(X); Cn(Cn(X)) ⊆ Cn(X); X ⊆ Y ⇒ Cn(X) ⊆ Cn(Y). <em>(inkluzja, idempotentność, monotoniczność)</em></span></div>
+  <div class="row" data-type="tw"><span class="tag tag-tw">Tw. 1.2</span><span class="name">Finitystyczność Cn</span><span class="content">A ∈ Cn(X) wtw ∃ skończony Z ⊆ X: A ∈ Cn(Z).</span></div>
+  <div class="row" data-type="tw"><span class="tag tag-tw">Tw. 1.3</span><span class="name">Własności CnL</span><span class="content">X ⊆ CnL(X); CnL(CnL(X)) ⊆ CnL(X); X ⊆ Y ⇒ CnL(X) ⊆ CnL(Y).</span></div>
+  <div class="row" data-type="tw"><span class="tag tag-tw">Tw. 1.4</span><span class="name">Finitystyczność CnL</span><span class="content">A ∈ CnL(X) wtw ∃ skończony Z ⊆ X: A ∈ CnL(Z).</span></div>
+  <div class="row" data-type="tw"><span class="tag tag-tw">Tw. 1.5</span><span class="name">CnL przez tezy KRP</span><span class="content">A ∈ CnL(X) wtw A ∈ Cn(X ∪ Trp). <em>(Trp = wszystkie tezy KRP)</em></span></div>
+  <div class="row" data-type="tw"><span class="tag tag-tw">Tw. 1.10</span><span class="name">Sprzeczność teorii</span><span class="content">Teoria X jest sprzeczna wtw ∃A: A ∈ X i ¬A ∈ X.</span></div>
+  <div class="row" data-type="tw"><span class="tag tag-tw">Tw. 1.11</span><span class="name">Zupełność teorii</span><span class="content">Teoria T jest zupełna wtw dla każdego zdania A: A ∈ T lub ¬A ∈ T.</span></div>
+  <div class="row" data-type="wn"><span class="tag tag-wn">Wn. 1.2</span><span class="name">Charakteryzacja teorii</span><span class="content">X jest teorią wtw X = CnL(X).</span></div>
+  <div class="row" data-type="wn"><span class="tag tag-wn">Wn. 1.5</span><span class="name">Niesprzeczność teorii</span><span class="content">Teoria T jest niesprzeczna wtw istnieje formuła nie należąca do T.</span></div>
+</div>
+
+<div class="section">
+  <div class="section-title">Wykład 6 — Adekwatność i transmisja prawdziwości</div>
+  <div class="row" data-type="tw"><span class="tag tag-tw">Tw. 6.1</span><span class="name">Tautologiczność aksjomatów</span><span class="content">Wszystkie aksjomaty KRP są tautologiami.</span></div>
+  <div class="row" data-type="tw"><span class="tag tag-tw">Tw. 6.3</span><span class="name">Adekwatność KRP</span><span class="content">Każda teza KRP jest tautologią.</span></div>
+  <div class="row" data-type="tw"><span class="tag tag-tw">Tw. 6.5</span><span class="name">Transmisja prawdziwości przez derywacje</span><span class="content">Jeśli A jest wnioskiem derywacji z X i wszystkie formuły X są prawdziwe przy M, to A jest prawdziwa przy M.</span></div>
+  <div class="row" data-type="tw"><span class="tag tag-tw">Tw. 6.6</span><span class="name">CnL nie wyprowadza poza prawdy</span><span class="content">Jeżeli A ∈ CnL(X) i X ⊆ Vr(M), to A ∈ Vr(M).</span></div>
+  <div class="row" data-type="wn"><span class="tag tag-wn">Wn. 6.1</span><span class="name">Cn nie wyprowadza poza prawdy</span><span class="content">Dla dowolnej interpretacji M: jeżeli A ∈ Cn(X) i X ⊆ Vr(M), to A ∈ Vr(M).</span></div>
+</div>
+
+<div class="section">
+  <div class="section-title">Wykład 7 — Wynikanie logiczne</div>
+  <div class="row" data-type="def"><span class="tag tag-def">Def. 7.1</span><span class="name">Wynikanie logiczne</span><span class="content">X ⊨ A wtw dla każdej interpretacji M: jeżeli X ⊆ Vr(M), to A ∈ Vr(M).</span></div>
+  <div class="row" data-type="def"><span class="tag tag-def">Def. 7.1*</span><span class="name">Wynikanie logiczne (przez modele)</span><span class="content">X ⊨ A wtw każdy model X jest modelem A. <em>(równoważna Def. 7.1 dla zdań)</em></span></div>
+  <div class="row" data-type="def"><span class="tag tag-def">Def. 7.2</span><span class="name">Sprzeczność semantyczna</span><span class="content">X jest semantycznie sprzeczny wtw nie istnieje interpretacja, przy której wszystkie formuły X są jednocześnie prawdziwe.</span></div>
+  <div class="row" data-type="tw"><span class="tag tag-tw">Tw. 7.1</span><span class="name">Cn a wynikanie</span><span class="content">Jeżeli A ∈ Cn(X), to X ⊨ A.</span></div>
+  <div class="row" data-type="tw"><span class="tag tag-tw">Tw. 7.2</span><span class="name">CnL a wynikanie</span><span class="content">Jeżeli A ∈ CnL(X), to X ⊨ A.</span></div>
+  <div class="row" data-type="tw"><span class="tag tag-tw">Tw. 7.3</span><span class="name">Monotoniczność wynikania</span><span class="content">Jeżeli Y ⊨ A i Y ⊆ X, to X ⊨ A.</span></div>
+  <div class="row" data-type="tw"><span class="tag tag-tw">Tw. 7.4</span><span class="name">Finitystyczność wynikania</span><span class="content">X ⊨ A wtw ∃ skończony Y ⊆ X: Y ⊨ A. <em>(zwartość)</em></span></div>
+  <div class="row" data-type="tw"><span class="tag tag-tw">Tw. 7.6</span><span class="name">Tautologie wynikają z wszystkiego</span><span class="content">Każda tautologia wynika logicznie z dowolnego zbioru formuł.</span></div>
+  <div class="row" data-type="tw"><span class="tag tag-tw">Tw. 7.7</span><span class="name">Wynikanie ze zbioru tautologii</span><span class="content">Jeśli X jest zbiorem tautologii i X ⊨ A, to A jest tautologią.</span></div>
+  <div class="row" data-type="tw"><span class="tag tag-tw">Tw. 7.8</span><span class="name">Wynikanie ze zbioru sprzecznego</span><span class="content">Jeżeli X jest semantycznie sprzeczny, to X ⊨ A dla dowolnej formuły A.</span></div>
+  <div class="row" data-type="tw"><span class="tag tag-tw">Tw. 7.10</span><span class="name">Wynikanie a tautologiczność domknięcia</span><span class="content">{B₁,...,Bₙ} ⊨ A wtw dom(B₁) ∧ ... ∧ dom(Bₙ) → A jest tautologią.</span></div>
+  <div class="row" data-type="lem"><span class="tag tag-lem">Lemat 7.1</span><span class="name">Domknięcie a prawdziwość</span><span class="content">Dla dowolnej interpretacji M: M ⊨ A wtw M ⊨ dom(A).</span></div>
+</div>
+
+<div class="section">
+  <div class="section-title">Wykład 8 — Modele i pełność</div>
+  <div class="row" data-type="def"><span class="tag tag-def">Def. 8.1</span><span class="name">Model zbioru formuł</span><span class="content">M jest modelem X wtw X ⊆ Vr(M) — wszystkie formuły X są prawdziwe przy interpretacji M.</span></div>
+  <div class="row" data-type="tw"><span class="tag tag-tw">Tw. 8.1</span><span class="name">Niesprzeczność semantyczna a modele</span><span class="content">X jest semantycznie niesprzeczny wtw X posiada co najmniej jeden model.</span></div>
+  <div class="row" data-type="tw"><span class="tag tag-tw">Tw. 8.2</span><span class="name">Model a niesprzeczność syntaktyczna</span><span class="content">Jeżeli X posiada model, to X jest syntaktycznie niesprzeczny.</span></div>
+  <div class="row" data-type="tw"><span class="tag tag-tw">Tw. 8.3</span><span class="name">Tw. Gödla o istnieniu modelu</span><span class="content">Każdy syntaktycznie niesprzeczny zbiór formuł posiada model przeliczalny.</span></div>
+  <div class="row" data-type="tw"><span class="tag tag-tw">Tw. 8.4</span><span class="name">Pełność KRP (wersja I)</span><span class="content">Każda tautologia jest tezą KRP.</span></div>
+  <div class="row" data-type="tw"><span class="tag tag-tw">Tw. 8.5</span><span class="name">Pełność KRP (wersja II)</span><span class="content">A jest tautologią wtw A jest tezą KRP.</span></div>
+  <div class="row" data-type="tw"><span class="tag tag-tw">Tw. 8.6</span><span class="name">Pełność dla wynikania (wersja I)</span><span class="content">Jeżeli X ⊨ A, to A ∈ CnL(X).</span></div>
+  <div class="row" data-type="tw"><span class="tag tag-tw">Tw. 8.7</span><span class="name">Pełność dla wynikania (wersja II)</span><span class="content">X ⊨ A wtw A ∈ CnL(X).</span></div>
+  <div class="row" data-type="tw"><span class="tag tag-tw">Tw. 8.8</span><span class="name">Równoważność niesprzeczności</span><span class="content">X jest syntaktycznie niesprzeczny wtw X jest semantycznie niesprzeczny.</span></div>
+  <div class="row" data-type="lem"><span class="tag tag-lem">Lemat 8.1</span><span class="name">Niesprzeczność po dodaniu negacji</span><span class="content">Jeżeli A jest zdaniem i A ∉ CnL(X), to X ∪ {¬A} jest syntaktycznie niesprzeczny.</span></div>
+  <div class="row" data-type="lem"><span class="tag tag-lem">Lemat Lindenbauma</span><span class="name">Rozszerzenie do teorii zupełnej</span><span class="content">Każdy syntaktycznie niesprzeczny X można rozszerzyć do teorii Y, która jest niesprzeczna, zupełna i X ⊆ Y.</span></div>
+  <div class="row" data-type="wn"><span class="tag tag-wn">Wn. 8.1</span><span class="name">Niesprzeczność ⇒ istnienie modelu</span><span class="content">Jeśli X jest syntaktycznie niesprzeczny, to X posiada model.</span></div>
+  <div class="row" data-type="wn"><span class="tag tag-wn">Wn. 8.2</span><span class="name">Niesprzeczność ↔ istnienie modelu</span><span class="content">X jest syntaktycznie niesprzeczny wtw X posiada model.</span></div>
+</div>
+
+<div class="section">
+  <div class="section-title">Twierdzenie Gödla o niezupełności</div>
+  <div class="row" data-type="tw"><span class="tag tag-tw">Tw. Gödla</span><span class="name">Niezupełność arytmetyki</span><span class="content">Każda niesprzeczna, efektywnie aksjomatyzowalna teoria, w której można wyinterpretować arytmetykę Peano, jest niezupełna.</span></div>
+</div>
+
+</div>
+<script>
+function filter(type,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.row').forEach(r=>{
+    if(type==='all'||r.dataset.type===type) r.classList.remove('hidden');
+    else r.classList.add('hidden');
+  });
+}
+</script>
+</body>
+</html>
